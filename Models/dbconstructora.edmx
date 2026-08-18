@@ -1,0 +1,705 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="dbconstructoraModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="tbadmins">
+          <Key>
+            <PropertyRef Name="PK_admin" />
+          </Key>
+          <Property Name="PK_admin" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CI" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="firstName" Type="varchar" MaxLength="80" Nullable="false" />
+          <Property Name="lastName" Type="varchar" MaxLength="120" Nullable="false" />
+          <Property Name="email" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="password" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="role" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="profileImage" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="status" Type="bit" Nullable="false" />
+          <Property Name="createdAt" Type="datetime" />
+          <Property Name="updatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="tbbrands">
+          <Key>
+            <PropertyRef Name="PK_brand" />
+          </Key>
+          <Property Name="PK_brand" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="brandName" Type="varchar" MaxLength="80" Nullable="false" />
+          <Property Name="status" Type="bit" Nullable="false" />
+          <Property Name="createdAt" Type="datetime" />
+          <Property Name="updatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="tbcategories">
+          <Key>
+            <PropertyRef Name="PK_category" />
+          </Key>
+          <Property Name="PK_category" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="categoryName" Type="varchar" MaxLength="80" Nullable="false" />
+          <Property Name="status" Type="bit" Nullable="false" />
+          <Property Name="createdAt" Type="datetime" />
+          <Property Name="updatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="tbclients">
+          <Key>
+            <PropertyRef Name="PK_client" />
+          </Key>
+          <Property Name="PK_client" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="userName" Type="varchar" MaxLength="80" Nullable="false" />
+          <Property Name="email" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="password" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="profileImage" Type="varchar" MaxLength="255" />
+          <Property Name="status" Type="bit" Nullable="false" />
+          <Property Name="createdAt" Type="datetime" />
+          <Property Name="updatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="tbproducts">
+          <Key>
+            <PropertyRef Name="PK_product" />
+          </Key>
+          <Property Name="PK_product" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_unitMeasure" Type="int" />
+          <Property Name="FK_supplier" Type="int" Nullable="false" />
+          <Property Name="FK_brand" Type="int" Nullable="false" />
+          <Property Name="FK_category" Type="int" Nullable="false" />
+          <Property Name="productName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="image" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="description" Type="nvarchar" MaxLength="255" />
+          <Property Name="price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="priceOffer" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="stock" Type="int" Nullable="false" />
+          <Property Name="status" Type="bit" Nullable="false" />
+          <Property Name="createdAt" Type="datetime" />
+          <Property Name="updatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="tbsales">
+          <Key>
+            <PropertyRef Name="PK_sale" />
+          </Key>
+          <Property Name="PK_sale" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_client" Type="int" Nullable="false" />
+          <Property Name="FK_admin" Type="int" Nullable="false" />
+          <Property Name="saleDate" Type="datetime" Nullable="false" />
+          <Property Name="totalSale" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="paymentImage" Type="varchar" MaxLength="255" />
+          <Property Name="discount" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="saleType" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="saleStatus" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="createdAt" Type="datetime" />
+          <Property Name="updatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="tbsalesdetails">
+          <Key>
+            <PropertyRef Name="PK_detail" />
+          </Key>
+          <Property Name="PK_detail" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_sale" Type="int" Nullable="false" />
+          <Property Name="FK_product" Type="int" Nullable="false" />
+          <Property Name="quantity" Type="int" Nullable="false" />
+          <Property Name="unitPrice" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="subtotal" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="discount" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="createdAt" Type="datetime" />
+          <Property Name="updatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="tbsuppliers">
+          <Key>
+            <PropertyRef Name="PK_supplier" />
+          </Key>
+          <Property Name="PK_supplier" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="supplierName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="address" Type="varchar" MaxLength="255" />
+          <Property Name="phoneNumber" Type="varchar" MaxLength="15" />
+          <Property Name="status" Type="bit" Nullable="false" />
+          <Property Name="createdAt" Type="datetime" />
+          <Property Name="updatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="tbunitsofmeasure">
+          <Key>
+            <PropertyRef Name="PK_unitMeasure" />
+          </Key>
+          <Property Name="PK_unitMeasure" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="unitMeasureName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="status" Type="bit" Nullable="false" />
+          <Property Name="createdAt" Type="datetime" />
+          <Property Name="updatedAt" Type="datetime" />
+        </EntityType>
+        <Association Name="FK__tbproduct__FK_br__619B8048">
+          <End Role="tbbrands" Type="Self.tbbrands" Multiplicity="1" />
+          <End Role="tbproducts" Type="Self.tbproducts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbbrands">
+              <PropertyRef Name="PK_brand" />
+            </Principal>
+            <Dependent Role="tbproducts">
+              <PropertyRef Name="FK_brand" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tbproduct__FK_ca__628FA481">
+          <End Role="tbcategories" Type="Self.tbcategories" Multiplicity="1" />
+          <End Role="tbproducts" Type="Self.tbproducts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbcategories">
+              <PropertyRef Name="PK_category" />
+            </Principal>
+            <Dependent Role="tbproducts">
+              <PropertyRef Name="FK_category" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tbproduct__FK_su__60A75C0F">
+          <End Role="tbsuppliers" Type="Self.tbsuppliers" Multiplicity="1" />
+          <End Role="tbproducts" Type="Self.tbproducts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbsuppliers">
+              <PropertyRef Name="PK_supplier" />
+            </Principal>
+            <Dependent Role="tbproducts">
+              <PropertyRef Name="FK_supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tbproduct__updat__5FB337D6">
+          <End Role="tbunitsofmeasure" Type="Self.tbunitsofmeasure" Multiplicity="0..1" />
+          <End Role="tbproducts" Type="Self.tbproducts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbunitsofmeasure">
+              <PropertyRef Name="PK_unitMeasure" />
+            </Principal>
+            <Dependent Role="tbproducts">
+              <PropertyRef Name="FK_unitMeasure" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tbsales__FK_admi__6B24EA82">
+          <End Role="tbadmins" Type="Self.tbadmins" Multiplicity="1" />
+          <End Role="tbsales" Type="Self.tbsales" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbadmins">
+              <PropertyRef Name="PK_admin" />
+            </Principal>
+            <Dependent Role="tbsales">
+              <PropertyRef Name="FK_admin" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tbsales__updated__6A30C649">
+          <End Role="tbclients" Type="Self.tbclients" Multiplicity="1" />
+          <End Role="tbsales" Type="Self.tbsales" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbclients">
+              <PropertyRef Name="PK_client" />
+            </Principal>
+            <Dependent Role="tbsales">
+              <PropertyRef Name="FK_client" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tbsalesde__FK_pr__71D1E811">
+          <End Role="tbproducts" Type="Self.tbproducts" Multiplicity="1" />
+          <End Role="tbsalesdetails" Type="Self.tbsalesdetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbproducts">
+              <PropertyRef Name="PK_product" />
+            </Principal>
+            <Dependent Role="tbsalesdetails">
+              <PropertyRef Name="FK_product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tbsalesde__updat__70DDC3D8">
+          <End Role="tbsales" Type="Self.tbsales" Multiplicity="1" />
+          <End Role="tbsalesdetails" Type="Self.tbsalesdetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbsales">
+              <PropertyRef Name="PK_sale" />
+            </Principal>
+            <Dependent Role="tbsalesdetails">
+              <PropertyRef Name="FK_sale" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="dbconstructoraModelStoreContainer">
+          <EntitySet Name="tbadmins" EntityType="Self.tbadmins" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbbrands" EntityType="Self.tbbrands" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbcategories" EntityType="Self.tbcategories" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbclients" EntityType="Self.tbclients" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbproducts" EntityType="Self.tbproducts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbsales" EntityType="Self.tbsales" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbsalesdetails" EntityType="Self.tbsalesdetails" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbsuppliers" EntityType="Self.tbsuppliers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbunitsofmeasure" EntityType="Self.tbunitsofmeasure" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__tbproduct__FK_br__619B8048" Association="Self.FK__tbproduct__FK_br__619B8048">
+            <End Role="tbbrands" EntitySet="tbbrands" />
+            <End Role="tbproducts" EntitySet="tbproducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tbproduct__FK_ca__628FA481" Association="Self.FK__tbproduct__FK_ca__628FA481">
+            <End Role="tbcategories" EntitySet="tbcategories" />
+            <End Role="tbproducts" EntitySet="tbproducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tbproduct__FK_su__60A75C0F" Association="Self.FK__tbproduct__FK_su__60A75C0F">
+            <End Role="tbsuppliers" EntitySet="tbsuppliers" />
+            <End Role="tbproducts" EntitySet="tbproducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tbproduct__updat__5FB337D6" Association="Self.FK__tbproduct__updat__5FB337D6">
+            <End Role="tbunitsofmeasure" EntitySet="tbunitsofmeasure" />
+            <End Role="tbproducts" EntitySet="tbproducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tbsales__FK_admi__6B24EA82" Association="Self.FK__tbsales__FK_admi__6B24EA82">
+            <End Role="tbadmins" EntitySet="tbadmins" />
+            <End Role="tbsales" EntitySet="tbsales" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tbsales__updated__6A30C649" Association="Self.FK__tbsales__updated__6A30C649">
+            <End Role="tbclients" EntitySet="tbclients" />
+            <End Role="tbsales" EntitySet="tbsales" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tbsalesde__FK_pr__71D1E811" Association="Self.FK__tbsalesde__FK_pr__71D1E811">
+            <End Role="tbproducts" EntitySet="tbproducts" />
+            <End Role="tbsalesdetails" EntitySet="tbsalesdetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tbsalesde__updat__70DDC3D8" Association="Self.FK__tbsalesde__updat__70DDC3D8">
+            <End Role="tbsales" EntitySet="tbsales" />
+            <End Role="tbsalesdetails" EntitySet="tbsalesdetails" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="dbconstructoraModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="tbadmin">
+          <Key>
+            <PropertyRef Name="PK_admin" />
+          </Key>
+          <Property Name="PK_admin" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CI" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="firstName" Type="String" MaxLength="80" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="lastName" Type="String" MaxLength="120" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="email" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="password" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="role" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="profileImage" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="status" Type="Boolean" Nullable="false" />
+          <Property Name="createdAt" Type="DateTime" Precision="3" />
+          <Property Name="updatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="tbsales" Relationship="Self.FK__tbsales__FK_admi__6B24EA82" FromRole="tbadmins" ToRole="tbsales" />
+        </EntityType>
+        <EntityType Name="tbbrand">
+          <Key>
+            <PropertyRef Name="PK_brand" />
+          </Key>
+          <Property Name="PK_brand" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="brandName" Type="String" MaxLength="80" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="status" Type="Boolean" Nullable="false" />
+          <Property Name="createdAt" Type="DateTime" Precision="3" />
+          <Property Name="updatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="tbproducts" Relationship="Self.FK__tbproduct__FK_br__619B8048" FromRole="tbbrands" ToRole="tbproducts" />
+        </EntityType>
+        <EntityType Name="tbcategory">
+          <Key>
+            <PropertyRef Name="PK_category" />
+          </Key>
+          <Property Name="PK_category" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="categoryName" Type="String" MaxLength="80" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="status" Type="Boolean" Nullable="false" />
+          <Property Name="createdAt" Type="DateTime" Precision="3" />
+          <Property Name="updatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="tbproducts" Relationship="Self.FK__tbproduct__FK_ca__628FA481" FromRole="tbcategories" ToRole="tbproducts" />
+        </EntityType>
+        <EntityType Name="tbclient">
+          <Key>
+            <PropertyRef Name="PK_client" />
+          </Key>
+          <Property Name="PK_client" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="userName" Type="String" MaxLength="80" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="email" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="password" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="profileImage" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="status" Type="Boolean" Nullable="false" />
+          <Property Name="createdAt" Type="DateTime" Precision="3" />
+          <Property Name="updatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="tbsales" Relationship="Self.FK__tbsales__updated__6A30C649" FromRole="tbclients" ToRole="tbsales" />
+        </EntityType>
+        <EntityType Name="tbproduct">
+          <Key>
+            <PropertyRef Name="PK_product" />
+          </Key>
+          <Property Name="PK_product" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_unitMeasure" Type="Int32" />
+          <Property Name="FK_supplier" Type="Int32" Nullable="false" />
+          <Property Name="FK_brand" Type="Int32" Nullable="false" />
+          <Property Name="FK_category" Type="Int32" Nullable="false" />
+          <Property Name="productName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="image" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="priceOffer" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="stock" Type="Int32" Nullable="false" />
+          <Property Name="status" Type="Boolean" Nullable="false" />
+          <Property Name="createdAt" Type="DateTime" Precision="3" />
+          <Property Name="updatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="tbbrand" Relationship="Self.FK__tbproduct__FK_br__619B8048" FromRole="tbproducts" ToRole="tbbrands" />
+          <NavigationProperty Name="tbcategory" Relationship="Self.FK__tbproduct__FK_ca__628FA481" FromRole="tbproducts" ToRole="tbcategories" />
+          <NavigationProperty Name="tbsupplier" Relationship="Self.FK__tbproduct__FK_su__60A75C0F" FromRole="tbproducts" ToRole="tbsuppliers" />
+          <NavigationProperty Name="tbunitsofmeasure" Relationship="Self.FK__tbproduct__updat__5FB337D6" FromRole="tbproducts" ToRole="tbunitsofmeasure" />
+          <NavigationProperty Name="tbsalesdetails" Relationship="Self.FK__tbsalesde__FK_pr__71D1E811" FromRole="tbproducts" ToRole="tbsalesdetails" />
+        </EntityType>
+        <EntityType Name="tbsale">
+          <Key>
+            <PropertyRef Name="PK_sale" />
+          </Key>
+          <Property Name="PK_sale" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_client" Type="Int32" Nullable="false" />
+          <Property Name="FK_admin" Type="Int32" Nullable="false" />
+          <Property Name="saleDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="totalSale" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="paymentImage" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="discount" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="saleType" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="saleStatus" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="createdAt" Type="DateTime" Precision="3" />
+          <Property Name="updatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="tbadmin" Relationship="Self.FK__tbsales__FK_admi__6B24EA82" FromRole="tbsales" ToRole="tbadmins" />
+          <NavigationProperty Name="tbclient" Relationship="Self.FK__tbsales__updated__6A30C649" FromRole="tbsales" ToRole="tbclients" />
+          <NavigationProperty Name="tbsalesdetails" Relationship="Self.FK__tbsalesde__updat__70DDC3D8" FromRole="tbsales" ToRole="tbsalesdetails" />
+        </EntityType>
+        <EntityType Name="tbsalesdetail">
+          <Key>
+            <PropertyRef Name="PK_detail" />
+          </Key>
+          <Property Name="PK_detail" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_sale" Type="Int32" Nullable="false" />
+          <Property Name="FK_product" Type="Int32" Nullable="false" />
+          <Property Name="quantity" Type="Int32" Nullable="false" />
+          <Property Name="unitPrice" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="subtotal" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="discount" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="createdAt" Type="DateTime" Precision="3" />
+          <Property Name="updatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="tbproduct" Relationship="Self.FK__tbsalesde__FK_pr__71D1E811" FromRole="tbsalesdetails" ToRole="tbproducts" />
+          <NavigationProperty Name="tbsale" Relationship="Self.FK__tbsalesde__updat__70DDC3D8" FromRole="tbsalesdetails" ToRole="tbsales" />
+        </EntityType>
+        <EntityType Name="tbsupplier">
+          <Key>
+            <PropertyRef Name="PK_supplier" />
+          </Key>
+          <Property Name="PK_supplier" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="supplierName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="address" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="phoneNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="status" Type="Boolean" Nullable="false" />
+          <Property Name="createdAt" Type="DateTime" Precision="3" />
+          <Property Name="updatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="tbproducts" Relationship="Self.FK__tbproduct__FK_su__60A75C0F" FromRole="tbsuppliers" ToRole="tbproducts" />
+        </EntityType>
+        <EntityType Name="tbunitsofmeasure">
+          <Key>
+            <PropertyRef Name="PK_unitMeasure" />
+          </Key>
+          <Property Name="PK_unitMeasure" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="unitMeasureName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="status" Type="Boolean" Nullable="false" />
+          <Property Name="createdAt" Type="DateTime" Precision="3" />
+          <Property Name="updatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="tbproducts" Relationship="Self.FK__tbproduct__updat__5FB337D6" FromRole="tbunitsofmeasure" ToRole="tbproducts" />
+        </EntityType>
+        <Association Name="FK__tbsales__FK_admi__6B24EA82">
+          <End Role="tbadmins" Type="Self.tbadmin" Multiplicity="1" />
+          <End Role="tbsales" Type="Self.tbsale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbadmins">
+              <PropertyRef Name="PK_admin" />
+            </Principal>
+            <Dependent Role="tbsales">
+              <PropertyRef Name="FK_admin" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tbproduct__FK_br__619B8048">
+          <End Role="tbbrands" Type="Self.tbbrand" Multiplicity="1" />
+          <End Role="tbproducts" Type="Self.tbproduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbbrands">
+              <PropertyRef Name="PK_brand" />
+            </Principal>
+            <Dependent Role="tbproducts">
+              <PropertyRef Name="FK_brand" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tbproduct__FK_ca__628FA481">
+          <End Role="tbcategories" Type="Self.tbcategory" Multiplicity="1" />
+          <End Role="tbproducts" Type="Self.tbproduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbcategories">
+              <PropertyRef Name="PK_category" />
+            </Principal>
+            <Dependent Role="tbproducts">
+              <PropertyRef Name="FK_category" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tbsales__updated__6A30C649">
+          <End Role="tbclients" Type="Self.tbclient" Multiplicity="1" />
+          <End Role="tbsales" Type="Self.tbsale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbclients">
+              <PropertyRef Name="PK_client" />
+            </Principal>
+            <Dependent Role="tbsales">
+              <PropertyRef Name="FK_client" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tbproduct__FK_su__60A75C0F">
+          <End Role="tbsuppliers" Type="Self.tbsupplier" Multiplicity="1" />
+          <End Role="tbproducts" Type="Self.tbproduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbsuppliers">
+              <PropertyRef Name="PK_supplier" />
+            </Principal>
+            <Dependent Role="tbproducts">
+              <PropertyRef Name="FK_supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tbproduct__updat__5FB337D6">
+          <End Role="tbunitsofmeasure" Type="Self.tbunitsofmeasure" Multiplicity="0..1" />
+          <End Role="tbproducts" Type="Self.tbproduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbunitsofmeasure">
+              <PropertyRef Name="PK_unitMeasure" />
+            </Principal>
+            <Dependent Role="tbproducts">
+              <PropertyRef Name="FK_unitMeasure" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tbsalesde__FK_pr__71D1E811">
+          <End Role="tbproducts" Type="Self.tbproduct" Multiplicity="1" />
+          <End Role="tbsalesdetails" Type="Self.tbsalesdetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbproducts">
+              <PropertyRef Name="PK_product" />
+            </Principal>
+            <Dependent Role="tbsalesdetails">
+              <PropertyRef Name="FK_product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tbsalesde__updat__70DDC3D8">
+          <End Role="tbsales" Type="Self.tbsale" Multiplicity="1" />
+          <End Role="tbsalesdetails" Type="Self.tbsalesdetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbsales">
+              <PropertyRef Name="PK_sale" />
+            </Principal>
+            <Dependent Role="tbsalesdetails">
+              <PropertyRef Name="FK_sale" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="dbconstructoraEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="tbadmins" EntityType="Self.tbadmin" />
+          <EntitySet Name="tbbrands" EntityType="Self.tbbrand" />
+          <EntitySet Name="tbcategories" EntityType="Self.tbcategory" />
+          <EntitySet Name="tbclients" EntityType="Self.tbclient" />
+          <EntitySet Name="tbproducts" EntityType="Self.tbproduct" />
+          <EntitySet Name="tbsales" EntityType="Self.tbsale" />
+          <EntitySet Name="tbsalesdetails" EntityType="Self.tbsalesdetail" />
+          <EntitySet Name="tbsuppliers" EntityType="Self.tbsupplier" />
+          <EntitySet Name="tbunitsofmeasures" EntityType="Self.tbunitsofmeasure" />
+          <AssociationSet Name="FK__tbsales__FK_admi__6B24EA82" Association="Self.FK__tbsales__FK_admi__6B24EA82">
+            <End Role="tbadmins" EntitySet="tbadmins" />
+            <End Role="tbsales" EntitySet="tbsales" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tbproduct__FK_br__619B8048" Association="Self.FK__tbproduct__FK_br__619B8048">
+            <End Role="tbbrands" EntitySet="tbbrands" />
+            <End Role="tbproducts" EntitySet="tbproducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tbproduct__FK_ca__628FA481" Association="Self.FK__tbproduct__FK_ca__628FA481">
+            <End Role="tbcategories" EntitySet="tbcategories" />
+            <End Role="tbproducts" EntitySet="tbproducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tbsales__updated__6A30C649" Association="Self.FK__tbsales__updated__6A30C649">
+            <End Role="tbclients" EntitySet="tbclients" />
+            <End Role="tbsales" EntitySet="tbsales" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tbproduct__FK_su__60A75C0F" Association="Self.FK__tbproduct__FK_su__60A75C0F">
+            <End Role="tbsuppliers" EntitySet="tbsuppliers" />
+            <End Role="tbproducts" EntitySet="tbproducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tbproduct__updat__5FB337D6" Association="Self.FK__tbproduct__updat__5FB337D6">
+            <End Role="tbunitsofmeasure" EntitySet="tbunitsofmeasures" />
+            <End Role="tbproducts" EntitySet="tbproducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tbsalesde__FK_pr__71D1E811" Association="Self.FK__tbsalesde__FK_pr__71D1E811">
+            <End Role="tbproducts" EntitySet="tbproducts" />
+            <End Role="tbsalesdetails" EntitySet="tbsalesdetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tbsalesde__updat__70DDC3D8" Association="Self.FK__tbsalesde__updat__70DDC3D8">
+            <End Role="tbsales" EntitySet="tbsales" />
+            <End Role="tbsalesdetails" EntitySet="tbsalesdetails" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="dbconstructoraModelStoreContainer" CdmEntityContainer="dbconstructoraEntities">
+          <EntitySetMapping Name="tbadmins">
+            <EntityTypeMapping TypeName="dbconstructoraModel.tbadmin">
+              <MappingFragment StoreEntitySet="tbadmins">
+                <ScalarProperty Name="PK_admin" ColumnName="PK_admin" />
+                <ScalarProperty Name="CI" ColumnName="CI" />
+                <ScalarProperty Name="firstName" ColumnName="firstName" />
+                <ScalarProperty Name="lastName" ColumnName="lastName" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="role" ColumnName="role" />
+                <ScalarProperty Name="profileImage" ColumnName="profileImage" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+                <ScalarProperty Name="updatedAt" ColumnName="updatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbbrands">
+            <EntityTypeMapping TypeName="dbconstructoraModel.tbbrand">
+              <MappingFragment StoreEntitySet="tbbrands">
+                <ScalarProperty Name="PK_brand" ColumnName="PK_brand" />
+                <ScalarProperty Name="brandName" ColumnName="brandName" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+                <ScalarProperty Name="updatedAt" ColumnName="updatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbcategories">
+            <EntityTypeMapping TypeName="dbconstructoraModel.tbcategory">
+              <MappingFragment StoreEntitySet="tbcategories">
+                <ScalarProperty Name="PK_category" ColumnName="PK_category" />
+                <ScalarProperty Name="categoryName" ColumnName="categoryName" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+                <ScalarProperty Name="updatedAt" ColumnName="updatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbclients">
+            <EntityTypeMapping TypeName="dbconstructoraModel.tbclient">
+              <MappingFragment StoreEntitySet="tbclients">
+                <ScalarProperty Name="PK_client" ColumnName="PK_client" />
+                <ScalarProperty Name="userName" ColumnName="userName" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="profileImage" ColumnName="profileImage" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+                <ScalarProperty Name="updatedAt" ColumnName="updatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbproducts">
+            <EntityTypeMapping TypeName="dbconstructoraModel.tbproduct">
+              <MappingFragment StoreEntitySet="tbproducts">
+                <ScalarProperty Name="PK_product" ColumnName="PK_product" />
+                <ScalarProperty Name="FK_unitMeasure" ColumnName="FK_unitMeasure" />
+                <ScalarProperty Name="FK_supplier" ColumnName="FK_supplier" />
+                <ScalarProperty Name="FK_brand" ColumnName="FK_brand" />
+                <ScalarProperty Name="FK_category" ColumnName="FK_category" />
+                <ScalarProperty Name="productName" ColumnName="productName" />
+                <ScalarProperty Name="image" ColumnName="image" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="price" ColumnName="price" />
+                <ScalarProperty Name="priceOffer" ColumnName="priceOffer" />
+                <ScalarProperty Name="stock" ColumnName="stock" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+                <ScalarProperty Name="updatedAt" ColumnName="updatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbsales">
+            <EntityTypeMapping TypeName="dbconstructoraModel.tbsale">
+              <MappingFragment StoreEntitySet="tbsales">
+                <ScalarProperty Name="PK_sale" ColumnName="PK_sale" />
+                <ScalarProperty Name="FK_client" ColumnName="FK_client" />
+                <ScalarProperty Name="FK_admin" ColumnName="FK_admin" />
+                <ScalarProperty Name="saleDate" ColumnName="saleDate" />
+                <ScalarProperty Name="totalSale" ColumnName="totalSale" />
+                <ScalarProperty Name="paymentImage" ColumnName="paymentImage" />
+                <ScalarProperty Name="discount" ColumnName="discount" />
+                <ScalarProperty Name="saleType" ColumnName="saleType" />
+                <ScalarProperty Name="saleStatus" ColumnName="saleStatus" />
+                <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+                <ScalarProperty Name="updatedAt" ColumnName="updatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbsalesdetails">
+            <EntityTypeMapping TypeName="dbconstructoraModel.tbsalesdetail">
+              <MappingFragment StoreEntitySet="tbsalesdetails">
+                <ScalarProperty Name="PK_detail" ColumnName="PK_detail" />
+                <ScalarProperty Name="FK_sale" ColumnName="FK_sale" />
+                <ScalarProperty Name="FK_product" ColumnName="FK_product" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+                <ScalarProperty Name="unitPrice" ColumnName="unitPrice" />
+                <ScalarProperty Name="subtotal" ColumnName="subtotal" />
+                <ScalarProperty Name="discount" ColumnName="discount" />
+                <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+                <ScalarProperty Name="updatedAt" ColumnName="updatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbsuppliers">
+            <EntityTypeMapping TypeName="dbconstructoraModel.tbsupplier">
+              <MappingFragment StoreEntitySet="tbsuppliers">
+                <ScalarProperty Name="PK_supplier" ColumnName="PK_supplier" />
+                <ScalarProperty Name="supplierName" ColumnName="supplierName" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="phoneNumber" ColumnName="phoneNumber" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+                <ScalarProperty Name="updatedAt" ColumnName="updatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbunitsofmeasures">
+            <EntityTypeMapping TypeName="dbconstructoraModel.tbunitsofmeasure">
+              <MappingFragment StoreEntitySet="tbunitsofmeasure">
+                <ScalarProperty Name="PK_unitMeasure" ColumnName="PK_unitMeasure" />
+                <ScalarProperty Name="unitMeasureName" ColumnName="unitMeasureName" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+                <ScalarProperty Name="updatedAt" ColumnName="updatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

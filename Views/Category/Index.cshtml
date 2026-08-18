@@ -1,0 +1,92 @@
+﻿@using constructora.Models
+@model List<tbcategory>
+@{
+    ViewBag.Title = "Index";
+}
+
+
+<h2 class="text-lg text-center text-black font-bold dark:text-white">Administracion de categorias</h2>
+
+
+<button class="bg-blue-600 p-2 rounded-md text-white my-4">
+    <a href="@Url.Action("Create","categories")" class="flex">
+        <svg class="w-6 h-6 pr-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+            fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 7.8v8.4M7.8 12h8.4m4.8 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+        </svg>
+        Nuevo
+    </a>
+  
+
+</button>
+
+
+<div class=" overflow-x-auto shadow-md sm:rounded-lg">
+    <table class="table">
+        <thead class="table-thead">
+            <tr>
+                <th scope="col" class="px-6 py-3">
+                    ID
+                </th>
+                <th scope="col" class="px-6 py-3">
+                    Categoria
+                </th>
+                <th scope="col" class="px-6 py-3">
+                    Estado
+                </th>
+                <th scope="col" class="px-6 py-3">
+                    Creado
+                </th>
+                <th scope="col" class="px-6 py-3">
+                    Actualizado
+                </th>
+                <th scope="col" class="px-6 py-3">
+                    Editar
+                </th>
+             
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var category in Model)
+            {
+                <tr class="table-tbody-tr">
+                    <td class="px-6 py-4">
+                        @category.PK_category
+                    </td>
+                    <td class="px-6 py-4">
+                        @category.categoryName
+                    </td>
+                    <td class="px-6 py-4">
+                        @category.status
+                    </td>
+                    <td class="px-6 py-4">
+                        @category.createdAt
+                    </td>
+                    <td class="px-6 py-4">
+                        @category.updatedAt
+                    </td>
+
+
+
+                    <td class="px-6 py-4">
+                        <a href="@Url.Action("Edit", "Category", new { id = category.PK_category })">
+                            <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="m14.3 4.8 2.9 2.9M7 7H4a1 1 0 0 0-1 1v10c0 .6.4 1 1 1h11c.6 0 1-.4 1-1v-4.5m2.4-10a2 2 0 0 1 0 3l-6.8 6.8L8 14l.7-3.6 6.9-6.8a2 2 0 0 1 2.8 0Z" />
+                            </svg>
+                        </a>
+
+                    </td>
+                  
+                </tr>
+            }
+
+        </tbody>
+    </table>
+</div>
+
+
+
+

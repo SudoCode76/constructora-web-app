@@ -1,0 +1,39 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+@{
+    var isLoggedIn = User.Identity.IsAuthenticated;
+    var userName = isLoggedIn ? Session["UserName"].ToString() : "Invitado";
+}
+
+
+
+<div class="grid md:grid-cols-2 gap-4">
+    <div class="bg-gray-900 p-4 rounded-md">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita est, blanditiis repellendiandae error fugiat earum consequuntur saepe amet mollitia in, illo, nesciunt excepturi beatae dolor aspernatur libero architecto ullam. lorem
+        Lorem isicing elit. Expedita est, blanditiis repellendus repudiandae error fugiat earum consequuntur saepe amet mollitia in, illo, nesciunt excepturi beatae dolor aspernatur libero architecto ullam.
+    </div>
+    <div class="bg-gray-900 p-4 rounded-md">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita est, blanditiis repellendus repudiandae error fugiat earum consequuntur saepe amet mollitia in, illo, nesciunt excepturi beatae dolor aspernatur libero architecto ullam.
+        ****************************
+        @if (isLoggedIn)
+        {
+            <p>
+                ¡Hola, @userName !
+            </p>
+        }
+        else
+        {
+            <p>
+               INICIAR SESION
+            </p>
+
+        }
+    </div>
+
+
+</div>
+
+    <!-- Otros elementos del menú -->
+
+ 

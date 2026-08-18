@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="6d3d28721086413e983d7366bb544b0c" Name="Diagram1">
+        <EntityTypeShape EntityType="dbconstructoraModel.tbadmin" Width="1.5" PointX="0.75" PointY="15.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="dbconstructoraModel.tbbrand" Width="1.5" PointX="0.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="dbconstructoraModel.tbcategory" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="dbconstructoraModel.tbclient" Width="1.5" PointX="0.75" PointY="19.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="dbconstructoraModel.tbproduct" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="dbconstructoraModel.tbsale" Width="1.5" PointX="3" PointY="17.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="dbconstructoraModel.tbsalesdetail" Width="1.5" PointX="5.25" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="dbconstructoraModel.tbsupplier" Width="1.5" PointX="0.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="dbconstructoraModel.tbunitsofmeasure" Width="1.5" PointX="0.75" PointY="12.5" IsExpanded="true" />
+        <AssociationConnector Association="dbconstructoraModel.FK__tbsales__FK_admi__6B24EA82" ManuallyRouted="false" />
+        <AssociationConnector Association="dbconstructoraModel.FK__tbproduct__FK_br__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="dbconstructoraModel.FK__tbproduct__FK_ca__628FA481" ManuallyRouted="false" />
+        <AssociationConnector Association="dbconstructoraModel.FK__tbsales__updated__6A30C649" ManuallyRouted="false" />
+        <AssociationConnector Association="dbconstructoraModel.FK__tbproduct__FK_su__60A75C0F" ManuallyRouted="false" />
+        <AssociationConnector Association="dbconstructoraModel.FK__tbproduct__updat__5FB337D6" ManuallyRouted="false" />
+        <AssociationConnector Association="dbconstructoraModel.FK__tbsalesde__FK_pr__71D1E811" ManuallyRouted="false" />
+        <AssociationConnector Association="dbconstructoraModel.FK__tbsalesde__updat__70DDC3D8" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

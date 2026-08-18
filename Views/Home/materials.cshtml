@@ -1,0 +1,53 @@
+﻿@model IEnumerable<constructora.Models.tbproduct>
+
+@{
+    ViewBag.Title = "materials";
+
+}
+
+<h2>materials</h2>
+
+<div class="grid md:grid-cols-3 gap-4 ">
+
+
+
+
+
+    @foreach (var item in Model)
+    {
+        <div href="@Url.Action("materialsdetails", new { id = item.PK_product })"
+            class=" bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-900 dark:border-gray-700">
+
+            <img class="rounded-t-lg w-full" src="@Html.DisplayFor(modelItem => item.image)" alt="" />
+
+            <div class="p-5">
+                <a href="#">
+                    <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+                        @Html.DisplayFor(modelItem => item.productName)</h5>
+                </a>
+                <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">@Html.DisplayFor(modelItem => item.description)
+                </p>
+                <div class="flex items-center justify-between">
+                    <p>Oferta: @Html.DisplayFor(modelItem => item.priceOffer)</p>
+                    <p>Stock: @Html.DisplayFor(modelItem => item.stock)</p>
+
+                </div>
+                <div class="flex items-center justify-between">
+                    <p>Marca: @Html.DisplayFor(modelItem => item.tbbrand.brandName)</p>
+                    <p>Categoria: @Html.DisplayFor(modelItem => item.tbcategory.categoryName)</p>
+
+                </div>
+
+
+                <div class="flex items-center justify-between">
+                    <span class="text-3xl font-bold text-gray-900 dark:text-white">Bs @Html.DisplayFor(modelItem =>
+                    item.price)</span>
+                    <a href="#"
+                        class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Agregar
+                        al carrito</a>
+                </div>
+
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,105 @@
+﻿@model constructora.Models.tbsale
+
+@{
+    ViewBag.Title = "Delete";
+        Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>tbsale</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.saleDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.saleDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.totalSale)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.totalSale)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.paymentImage)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.paymentImage)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.discount)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.discount)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.saleType)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.saleType)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.saleStatus)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.saleStatus)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.createdAt)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.createdAt)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.updatedAt)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.updatedAt)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.tbadmin.CI)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.tbadmin.CI)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.tbclient.userName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.tbclient.userName)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-default" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>

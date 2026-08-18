@@ -1,0 +1,82 @@
+﻿@model constructora.Models.tbsale
+
+@{
+    ViewBag.Title = "Details";
+        Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-lg text-center text-black font-bold dark:text-white">Administrador de Ventas</h2>
+
+
+
+<div class="bg-gray-900 p-4 mt-4 rounded-md shadow-md">
+
+    <h2 class=" text-center font-bold pb-4">Detalles de Ventas</h2>
+
+    <div class=" border-t-2 border-gray-800 md:grid grid-cols-3 gap-4 py-4">
+
+        <div class="border-b-2 border-gray-800 md:border-none">
+            <p class="text-sm font-bold text-gray-600 dark:text-gray-400">Fecha de Venta</p>
+            @Html.DisplayFor(model => model.saleDate)
+        </div>
+
+        <div class="border-b-2 border-gray-800 md:border-none">
+            <p class="text-sm font-bold text-gray-600 dark:text-gray-400">Venta Total</p>
+            @Html.DisplayFor(model => model.totalSale)
+        </div>
+
+        <div class="border-b-2 border-gray-800 md:border-none">
+            <p class="text-sm font-bold text-gray-600 dark:text-gray-400">Imagen de Pago</p>
+            @Html.DisplayFor(model => model.paymentImage)
+        </div>
+
+        <div class="border-b-2 border-gray-800 md:border-none">
+            <p class="text-sm font-bold text-gray-600 dark:text-gray-400">Descuento</p>
+            @Html.DisplayFor(model => model.discount)
+        </div>
+
+        <div class="border-b-2 border-gray-800 md:border-none">
+            <p class="text-sm font-bold text-gray-600 dark:text-gray-400">Tipo De Venta</p>
+            @Html.DisplayFor(model => model.saleType)
+        </div>
+
+        <div class="border-b-2 border-gray-800 md:border-none">
+            <p class="text-sm font-bold text-gray-600 dark:text-gray-400">Estado de Venta</p>
+            @Html.DisplayFor(model => model.saleStatus)
+        </div>
+
+        <div class="border-b-2 border-gray-800 md:border-none">
+            <p class="text-sm font-bold text-gray-600 dark:text-gray-400">Creado</p>
+            @Html.DisplayFor(model => model.createdAt)
+        </div>
+
+        <div class="border-b-2 border-gray-800 md:border-none">
+            <p class="text-sm font-bold text-gray-600 dark:text-gray-400">Actualizado</p>
+            @Html.DisplayFor(model => model.updatedAt)
+        </div>
+
+        <div class="border-b-2 border-gray-800 md:border-none">
+            <p class="text-sm font-bold text-gray-600 dark:text-gray-400">CI</p>
+            @Html.DisplayFor(model => model.tbadmin.CI)
+        </div>
+
+        <div class="border-b-2 border-gray-800 md:border-none">
+            <p class="text-sm font-bold text-gray-600 dark:text-gray-400">Admin</p>
+            @Html.DisplayFor(model => model.tbclient.userName)
+        </div>
+    </div>
+
+
+    <div class="flex text-white justify-between">
+        <div class="border border-blue-600 rounded-md py-2 px-4">
+            @Html.ActionLink("Regresar", "Index")
+        </div>
+
+        <a href="@Url.Action("Edit", new { id = Model.PK_sale })" class="bg-blue-600 hover:bg-blue-700 active:bg-blue-800 cursor-pointer rounded-md py-2 px-4 w-1/3 text-center">
+            Editar
+        </a>
+
+
+    </div>
+
+</div>

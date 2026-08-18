@@ -1,0 +1,20 @@
+﻿@model IEnumerable<constructora.Models.tbbrand>
+
+@{
+    ViewBag.Title = "brands";
+}
+
+<h2>brands</h2>
+
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 ">
+   @foreach (var item in Model)
+   {
+    <div href="@Url.Action("categoriesdetails", new { id = item.PK_brand })" class="bg-gray-900 p-4 rounded-md cursor-pointer">
+        <h2> @Html.DisplayFor(modelItem => item.brandName)</h2>
+    </div>
+   }
+</div>
+
+
+

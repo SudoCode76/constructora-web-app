@@ -1,0 +1,59 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@using System.Web.Helpers
+
+@model constructora.Controllers.AdministratorController.ChartViewModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Administrator Index</title>
+    <!-- Agrega la referencia a Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h2 class="text-lg text-center text-black font-bold dark:text-white">Ventas por mes</h2>
+
+    <div>
+        <canvas id="myChart" width="400" height="200"></canvas>
+    </div>
+
+    <script>
+        // Obtén los datos del modelo
+        var labels = @Html.Raw(Json.Encode(Model.Labels));
+
+        // Accede a los datos de manera diferente según la estructura real de tu modelo
+        var dataset = @Html.Raw(Json.Encode(Model.Datasets[0]));
+        var data = dataset.hasOwnProperty('data') ? dataset.data : [];
+        var backgroundColor = dataset.hasOwnProperty('backgroundColor') ? dataset.backgroundColor : [];
+        var borderColor = dataset.hasOwnProperty('borderColor') ? dataset.borderColor : [];
+
+        // Configuración del gráfico
+        var ctx = document.getElementById('myChart').getContext('2d');
+        var myChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Ventas por Mes',
+                    data: data,
+                    backgroundColor: backgroundColor,
+                    borderColor: borderColor,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
